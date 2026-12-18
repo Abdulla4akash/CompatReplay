@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompatReplay · Joint support explorer</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:3vw;background:#f7f8f6;color:#142e40;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(2rem,4vw,3rem);margin:.1em 0;letter-spacing:-.04em}
+header{border-top:5px solid #14665e;padding:1rem 0}strong,small{color:#10675d}small{font-weight:bold;letter-spacing:.08em}
+.filters,.stats,nav{display:flex;flex-wrap:wrap;gap:.7em;align-items:end}label{font-size:.85em;font-weight:600;display:block}
+select,input,button{display:block;color:inherit;background:white;font:inherit;border:1px solid #97adae;border-radius:.3em;padding:.6em}
+button{cursor:pointer;background:#16384a;color:white}button:disabled{opacity:.5}
+.stats{margin:1em 0}.stats div{flex:1;min-width:9rem;background:#e2f0ed;padding:.7em 1em}.stats b{display:block;font-size:1.55em}
+article{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92em;text-align:left;background:white}td,th{padding:.68em;border-bottom:1px solid #dfe6e9}
+th{white-space:nowrap;background:#16384a;color:white}code{font-size:1em;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600;color:#10675d}
+nav{margin:1em 0;align-items:center}details p{max-width:36em}footer{font-size:.88em}p{max-width:78ch}
+</style>
+<header><small>WEB PLATFORM DATA  /  2021–2026</small><h1>CompatReplay</h1>
+What changes when only the compatibility table moves forward?</header>
+<div class="filters">
+<label>Key contains<input id="query" type="search" placeholder="scroll-margin"></label>
+<label>Sample<select id="split"><option>test</option><option>dev</option><option>both</option></select></label>
+<label>Start year<select id="year"><option value="all">All years</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></label>
+<label>Require support in<select id="mask"><option value="7">All three</option><option value="6">Chrome + Firefox</option><option value="5">Chrome + Safari</option><option value="3">Firefox + Safari</option><option value="4">Chrome</option><option value="2">Firefox</option><option value="1">Safari</option></select></label>
+<label>Cohort<select id="clean"><option value="0">All eligible</option><option value="1">Clean only</option></select></label>
+</div>
+<div class="stats" aria-live="polite"><div>Annual pairs<b id="count"></b></div><div>Recorded gains<b id="gains"></b></div><div>Gains at old targets<b id="fixed"></b></div><div>Missed by lookup<b id="rate"></b></div></div>
+<label>Show rows<select id="filter"><option value="011">Gain at old targets</option><option value="001">Gain after targets move</option><option value="101">Spurious gain in lookup</option><option value="100">Recorded loss</option><option value="111">Always yes</option><option value="000">Always no</option><option value="all">Any outcome</option></select></label>
+<p>Expand a key for thresholds. Read left to right. Replay uses the next table with the old targets. Totals above cover all outcomes for the selected cohort.</p>
+<article><table><thead><tr><th>Key and sample</th><th>Years</th><th>Old</th><th>Replay</th><th>New</th></tr></thead><tbody id="lines"></tbody></table></article>
+<nav><button id="prev">Previous</button><span id="status" aria-live="polite"></span><button id="next">Next</button></nav>
+<footer>Derived from MDN Browser Compatibility Data (CC0 1.0). Answers concern records only. Clean pairs have standard, nondeprecated entries without notes or bounds. The CSV archive includes longer gaps. No network access required.</footer>
+<script>
+const rows=@ROWS@,targets=@TARGETS@;
+const el=id=>document.getElementById(id);
+let page=0;
+function draw(){
+ const m=+el('mask').value,q=el('query').value.trim().toLowerCase(),s=el('split').value,y=el('year').value;
+ let n=0,g=0,r=0,show=[];
+ for(const a of rows){
+ if(s!=='both'&&s!==a[1]||y!=='all'&&+y!==2021+a[2]||+a[6]<+el('clean').value||!a[0].toLowerCase().includes(q))continue;
+ n++;const code=a.slice(3,6).map(x=>(parseInt(x,2)&m)===m?'1':'0').join('');
+ if(code==='011'||code==='001')g++;if(code==='011')r++;
+ if(el('filter').value==='all'||el('filter').value===code)show.push([a,code]);
+ }
+ el('count').textContent=n;el('gains').textContent=g;el('fixed').textContent=r;
+ el('rate').textContent=g?(100*r/g).toFixed(1)+'%':'—';
+ const start=page*12,end=Math.min(start+12,show.length);
+ el('prev').disabled=!page;el('next').disabled=end===show.length;
+ el('status').textContent=show.length?(start+1)+'–'+end+' of '+show.length:'No matching rows';
+ el('lines').replaceChildren();
+ for(const [a,code] of show.slice(start,end)){
+ const tr=document.createElement('tr');
+ function add(parent,tag,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+ let d=add(add(tr,'td',''),'details','');add(d,'summary',a[0]+' · '+a[1]);
+ add(d,'p','Order is Chrome, Firefox, Safari. A dash means recorded absence.');
+ for(const h of [0,1]){let t=targets[a[2]+h];add(d,'p','BCD '+t[1]+' • targets '+t.slice(2).join(' / ')+' • added '+a[7+h].join(' / '))}
+ add(d,'p','Full masks '+a.slice(3,6).join(' → '));add(tr,'td',(2021+a[2])+'–'+(2022+a[2]));
+ for(const c of code)add(tr,'td',c==='1'?'Yes':'No');el('lines').append(tr)
+ }}
+for(const id of ['query','year','mask','filter','split','clean'])el(id).oninput=()=>{page=0;draw()};
+el('prev').onclick=()=>{page--;draw()};el('next').onclick=()=>{page++;draw()};draw();
+</script></html>

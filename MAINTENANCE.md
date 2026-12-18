@@ -1,0 +1,8 @@
+# Maintenance and versioning
+
+Version 1.0.0 is a fixed snapshot of the six June vintages from 2021 through 2026. Download it from the [versioned release](https://github.com/Abdulla4akash/CompatReplay/releases/tag/v1.0.0) and compare the ZIP digest with the accompanying checksum. After extraction, run sha256sum -c SHA256SUMS or shasum -a 256 -c SHA256SUMS. Open a [public issue](https://github.com/Abdulla4akash/CompatReplay/issues) for a correction. Include the package versions, key, browser targets and expected and observed outputs. Do not include personal information.
+
+- Suggested annual refresh after June. Pin the latest stable June package by npm time, record SHA-512 and check upstream licence, schema and unique current releases. Stop the refresh on schema, rights or integrity changes. Keep the existing six-vintage baseline available.
+- Run a new version on a copy. Extend inputs.json, check target ordering, update the viewer year choices and counts, preserve key grouping and compare all old pairs. Balanced status can change with added dates. Record that explicitly. Document any dropped paths and version conversions.
+- A maintainer should reproduce reports with package, key and target IDs, exclude personal information, record the decision and add a failing fixture before a fix. Require a second review of meaning-changing edits. Log corrections and errata in a changelog.
+- Major version for changed semantics or splits, minor for new snapshots with preserved semantics, patch for documentation or implementation fixes. Run tests, independent replay and manifest checks before archiving. If stewardship ends, keep the last static version and flag it as frozen.

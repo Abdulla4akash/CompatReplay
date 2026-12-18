@@ -1,0 +1,38 @@
+{
+  "3.3.9": {
+    "license": "CC0-1.0",
+    "time": "2021-06-24T18:56:23.567Z",
+    "url": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-3.3.9.tgz",
+    "integrity": "sha512-rTYpol8vAIWnFLaLFxVOwHXd4tEVPIx6HlaG8IV/G1eWuLwg5y58dWHGTde2l7pRokbbjs75oKVWagUK14RRrQ=="
+  },
+  "5.1.3": {
+    "license": "CC0-1.0",
+    "time": "2022-06-28T06:39:15.359Z",
+    "url": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-5.1.3.tgz",
+    "integrity": "sha512-5RqTIOtj/8m2yfiAT7fRtVwqDzpHkliozS86puqlceAFFuUQpYn17nIXTZ7hPVyhQ8wacCW42crCBdwscNBjFw=="
+  },
+  "5.3.0": {
+    "license": "CC0-1.0",
+    "time": "2023-06-27T07:56:30.358Z",
+    "url": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-5.3.0.tgz",
+    "integrity": "sha512-TrVSwoxpNKImgvHdAUDRleHJXWjBOgrri+C1OogMSwOPeIPZ0gEdym4cRQWv7VGHnkHCZ/PwR01XQaWlD00KFA=="
+  },
+  "5.5.35": {
+    "license": "CC0-1.0",
+    "time": "2024-06-25T20:30:26.203Z",
+    "url": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-5.5.35.tgz",
+    "integrity": "sha512-APtxt3S+a64EcXpG7E3a0bLx+CPqEcgN45FY/GEmbBBgX51AGIPkkYFy0JQDuOR0MFCozjo50q5Im74jflrkiQ=="
+  },
+  "6.0.27": {
+    "license": "CC0-1.0",
+    "time": "2025-06-27T15:49:30.419Z",
+    "url": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-6.0.27.tgz",
+    "integrity": "sha512-s5kTuDih5Ysb7DS2T2MhvneFLvDS0NwnLY5Jv6dL+zBXbcNVcyFcGdjwn3rttiHvcbb/qF02HP9ywufdwHZbIw=="
+  },
+  "8.0.4": {
+    "license": "CC0-1.0",
+    "time": "2026-06-19T18:14:46.192Z",
+    "url": "https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-8.0.4.tgz",
+    "integrity": "sha512-up6DsNsaPt3jq5d2TGx4UOXIqBKU0D86dxWwcVmmOOEYqP1rFaV1XcAcwHxMvb6bbtMfY5JpjUCszzy/aVc4yA=="
+  }
+}
