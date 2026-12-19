@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use CompatReplay, please cite it using this metadata."
+type: dataset
+title: "CompatReplay: replaying historical browser compatibility records at fixed browser versions"
+version: 1.0.0
+date-released: 2026-12-18
+authors:
+  - given-names: "S M Abdulla Al"
+    family-names: "Mamun"
+repository-code: "https://github.com/Abdulla4akash/CompatReplay"
+url: "https://github.com/Abdulla4akash/CompatReplay/releases/tag/v1.0.0"
+abstract: >-
+  Offline dataset and benchmark derived from six yearly vintages of MDN
+  Browser Compatibility Data (2021 to 2026). It replays each later table at
+  the earlier browser versions to separate gains in joint browser support
+  from revisions of the records, with 123,875 comparisons across 13,148
+  feature paths, a reference scorer and an offline viewer.
+keywords:
+  - browser compatibility
+  - web platform
+  - dataset
+  - benchmark
+  - reproducible research
